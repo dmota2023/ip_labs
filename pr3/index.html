@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Trivia — перевір свої знання про світ</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a href="#main" class="skip-link">Перейти до основного вмісту</a>
+
+    <header>
+        <nav aria-label="Головне меню">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trivia">Trivia</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#scores">Scores</a></li>
+                <li><a href="#subscribe">Subscribe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main">
+        <!-- ===== Home ===== -->
+        <section id="home">
+            <h1>Ласкаво просимо до World Trivia!</h1>
+            <p>
+                World Trivia — це сайт для тих, хто любить дізнаватися нове про нашу планету.
+                Відповідайте на запитання про країни, столиці, природу та історію, змагайтеся
+                з гравцями з усього світу та піднімайтеся в таблиці результатів.
+            </p>
+        </section>
+
+        <!-- ===== Trivia ===== -->
+        <section id="trivia">
+            <h2>Trivia: цікаві факти</h2>
+
+            <article class="trivia-item">
+                <img src="img/planet.svg" alt="Блакитна планета з кільцем вітрів">
+                <div>
+                    <h3>Рік на Нептуні</h3>
+                    <p>Нептун обертається навколо Сонця так повільно, що один його рік дорівнює
+                       приблизно 165 земним рокам. Відкрито цю планету лише у 1846 році.</p>
+                </div>
+            </article>
+
+            <article class="trivia-item">
+                <img src="img/reef.svg" alt="Кораловий риф під водою">
+                <div>
+                    <h3>Найбільша жива споруда</h3>
+                    <p>Великий Бар’єрний риф біля узбережжя Австралії простягається майже на
+                       2 300 кілометрів, і його видно навіть з космосу.</p>
+                </div>
+            </article>
+
+            <article class="trivia-item">
+                <img src="img/geyser.svg" alt="Гейзер, що б’є з-під землі">
+                <div>
+                    <h3>Країна без комарів</h3>
+                    <p>В Ісландії практично немає комарів, зате є гейзери: саме від ісландського
+                       Гейсіра походить світова назва цього явища.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== Categories ===== -->
+        <section id="categories">
+            <h2>Categories</h2>
+            <ul class="categories-list">
+                <li><a href="#">Мореплавство</a></li>
+                <li><a href="#">Театр</a></li>
+                <li><a href="#">Настільні ігри</a></li>
+                <li><a href="#">Етнографія</a></li>
+                <li><a href="#">Дизайн</a></li>
+            </ul>
+        </section>
+
+        <!-- ===== Scores ===== -->
+        <section id="scores">
+            <h2>Scores</h2>
+            <div class="table-wrapper">
+                <table>
+                    <caption class="visually-hidden">Таблиця найкращих результатів гравців</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Country</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>Тарас</td><td>990</td><td>Україна</td><td>Мореплавство</td><td>2026-12-02</td></tr>
+                        <tr><td>2</td><td>Greta</td><td>960</td><td>Швеція</td><td>Театр</td><td>2026-12-01</td></tr>
+                        <tr><td>3</td><td>Joaquín</td><td>925</td><td>Іспанія</td><td>Настільні ігри</td><td>2026-11-29</td></tr>
+                        <tr><td>4</td><td>Mei</td><td>890</td><td>Китай</td><td>Дизайн</td><td>2026-11-27</td></tr>
+                        <tr><td>5</td><td>Kofi</td><td>860</td><td>Гана</td><td>Етнографія</td><td>2026-11-25</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== Subscribe ===== -->
+        <section id="subscribe">
+            <h2>Subscribe</h2>
+            <p>Отримуйте щодня нову головоломку на свою пошту!</p>
+            <button type="button" class="subscribe-btn" aria-label="Підписатися на розсилку Puzzle of the Day">
+                Підписатися на «Puzzle of the Day»
+            </button>
+        </section>
+
+        <!-- ===== Contact ===== -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Маєте запитання чи ідею для нової категорії? Напишіть нам!</p>
+            <form action="#" method="post" class="contact-form">
+                <label for="name">Ім’я</label>
+                <input type="text" id="name" name="name" placeholder="Ваше ім’я" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+                <label for="message">Повідомлення</label>
+                <textarea id="message" name="message" rows="5" placeholder="Ваше повідомлення" required></textarea>
+
+                <button type="submit">Надіслати</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 World Trivia. Мота Дмитро, ТК-41.</p>
+        <p><a href="../index.html">На головну сторінку курсу</a></p>
+    </footer>
+</body>
+</html>

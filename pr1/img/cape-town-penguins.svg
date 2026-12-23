@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb3bf"/><stop offset="1" stop-color="#0a4a63"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <circle cx="640" cy="110" r="55" fill="#fff" opacity=".35"/>
+  <g fill="#1b1b2f" opacity=".85"><rect x="0" y="420" width="800" height="80"/><ellipse cx="400" cy="330" rx="230" ry="80" fill="#fff"/><ellipse cx="400" cy="315" rx="160" ry="45" fill="#f4c27a"/><circle cx="360" cy="305" r="18" fill="#c0392b"/><circle cx="430" cy="320" r="16" fill="#c0392b"/></g>
+  <text x="400" y="470" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">Пінгвіни Болдерса</text>
+</svg>

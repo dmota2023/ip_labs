@@ -1,0 +1,500 @@
+/* ==========================================================
+   Практична робота 2 — верстка макета "Pets" (Landing Page UI Kit)
+   Desktop 1280px + мобільна версія 360px.
+   Значення кольорів, шрифтів і відступів взято з панелі Properties у Figma
+   ========================================================== */
+
+/* ---------- Скидання стилів ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- Змінні (Color styles з макета) ---------- */
+:root {
+    --text: #2d2d2d;
+    --blue: #3366ff;
+    --yellow: #f8d57e;
+    --hero-bg: #f7f5fd;
+    --video-bg: #f2faf8;
+    --card-bg: #f7f7f7;
+    --icon-bg: #e6e6e6;
+    --feedback-bg: #e5f4f2;
+    --cta-bg: #fcfaf5;
+    --radius: 10px;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    line-height: 32px;
+    color: var(--text);
+    background: #fff;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ---------- Типографіка ---------- */
+.mt-headline {                    /* Headline 80px - SemiBold, 80/90 */
+    font-size: 80px;
+    line-height: 90px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mt-lead {
+    text-align: center;
+    opacity: .5;
+}
+
+.mt-lead--narrow {
+    max-width: 385px;
+}
+
+/* ---------- Кнопки ---------- */
+.mt-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 18px;
+    line-height: 32px;
+    cursor: pointer;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+.mt-button:hover {
+    filter: brightness(.92);
+    transform: translateY(-2px);
+}
+
+.mt-button--yellow {              /* 203 x 64 */
+    width: 203px;
+    height: 64px;
+    background: var(--yellow);
+    color: var(--text);
+}
+
+.mt-button--small-text {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.mt-button--blue {                /* 153 x 54 */
+    height: 54px;
+    padding: 0 50px;
+    background: var(--blue);
+    color: #fff;
+}
+
+/* ==================== Top Bar ==================== */
+.mt-topbar__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1280px;
+    height: 100px;
+    margin: 0 auto;
+    padding: 0 100px;
+}
+
+.mt-topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.mt-topbar__link:hover {
+    color: var(--blue);
+}
+
+/* ==================== Hero (Header 3) ==================== */
+.mt-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+    padding: 40px 20px;
+    background: var(--hero-bg);
+}
+
+.mt-hero__inner {                 /* Auto layout: vertical, center */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    max-width: 769px;
+}
+
+.mt-hero__inner .mt-lead {
+    max-width: 466px;
+}
+
+.mt-hero__inner .mt-button {
+    margin-top: 10px;          /* 30 + 10 = 40 між текстом і кнопкою */
+}
+
+/* ==================== Video ==================== */
+.mt-video {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+    padding: 70px 20px;
+    background: var(--video-bg);
+}
+
+.mt-video__frame {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 765px;
+    max-width: 100%;
+    height: 460px;
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.mt-video__frame::after {         /* Linear gradient #2d2d2d 90% -> 50% */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(45, 45, 45, .9) 0%, rgba(45, 45, 45, .5) 100%);
+}
+
+.mt-video__cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mt-video__play {
+    position: relative;
+    z-index: 1;
+    margin-left: 8px;
+    transform: rotate(90deg);
+    transition: transform .2s ease;
+}
+
+.mt-video__frame:hover .mt-video__play {
+    transform: rotate(90deg) scale(1.15);
+}
+
+/* ==================== Logos 2 ==================== */
+.mt-partners {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    padding: 40px 20px;
+}
+
+.mt-partners__list {              /* 2 ряди: 6 + 4 логотипи, gap 70 */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 70px;
+    width: 935px;
+    max-width: 100%;
+}
+
+.mt-partner img {
+    width: var(--w);
+    height: var(--h);
+}
+
+.mt-partner--nestle      { --w: 133px; --h: 35px; --mw: 83px;  --mh: 22px; }
+.mt-partner--apple       { --w: 29px;  --h: 35px; --mw: 18px;  --mh: 22px; }
+.mt-partner--beco        { --w: 60px;  --h: 40px; --mw: 38px;  --mh: 25px; }
+.mt-partner--amazon      { --w: 116px; --h: 35px; --mw: 72px;  --mh: 22px; }
+.mt-partner--google      { --w: 106px; --h: 35px; --mw: 67px;  --mh: 22px; }
+.mt-partner--walmart     { --w: 140px; --h: 35px; --mw: 88px;  --mh: 22px; }
+.mt-partner--aol         { --w: 88px;  --h: 35px; --mw: 54px;  --mh: 21px; }
+.mt-partner--petco       { --w: 100px; --h: 35px; --mw: 61px;  --mh: 21px; }
+.mt-partner--housekeeping{ --w: 167px; --h: 35px; --mw: 101px; --mh: 21px; }
+.mt-partner--dhl         { --w: 198px; --h: 28px; --mw: 120px; --mh: 17px; }
+
+/* ==================== Features 2 ==================== */
+.mt-features {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.mt-features__grid {              /* 2 x 2, gap 40 */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    width: 680px;
+    max-width: 100%;
+}
+
+.mt-card {                        /* 320 x 304, padding 40 */
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 320px;
+    max-width: 100%;
+    height: 304px;
+    padding: 40px;
+    border-radius: var(--radius);
+    background: var(--card-bg);
+}
+
+.mt-card__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    border-radius: var(--radius);
+    background: var(--icon-bg);
+}
+
+.mt-card__icon img {
+    flex-shrink: 0;
+    width: 65px;
+    height: 65px;
+}
+
+.mt-card__body {                  /* Auto layout: vertical, gap 15 */
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mt-card__title {                 /* Title 18px - SemiBold */
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 600;
+}
+
+.mt-card__text {
+    opacity: .5;
+}
+
+/* ==================== User Feedback 3 ==================== */
+.mt-feedback {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    padding: 80px 20px;
+    background: var(--feedback-bg);
+}
+
+.mt-feedback__inner {             /* Auto layout: vertical, gap 40, center */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 662px;
+    max-width: 100%;
+}
+
+.mt-feedback__quote {             /* Auto layout: vertical, gap 20 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.mt-feedback__text {
+    font-weight: 600;
+    text-align: center;
+}
+
+.mt-feedback__author {
+    opacity: .5;
+}
+
+/* ==================== CTA 3 ==================== */
+.mt-cta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 502px;
+    padding: 80px 20px;
+    background: var(--cta-bg);
+}
+
+.mt-cta__inner {                  /* Auto layout: vertical, gap 40, center */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 100%;
+}
+
+.mt-cta__text {                   /* Auto layout: vertical, gap 30 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+/* ==================== Footer 3 ==================== */
+.mt-footer {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+.mt-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 40px;
+    width: 1080px;
+    max-width: 100%;
+}
+
+.mt-footer__legal {               /* Auto layout: horizontal, gap 30 */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 30px;
+    font-weight: 600;
+}
+
+.mt-footer a:hover {
+    color: var(--blue);
+}
+
+.mt-socials {                     /* Auto layout: horizontal, gap 20 */
+    display: flex;
+    gap: 20px;
+}
+
+.mt-socials a {
+    transition: transform .2s ease;
+}
+
+.mt-socials a:hover {
+    transform: translateY(-3px);
+}
+
+/* ==================== Mobile макет (360px) ==================== */
+@media (max-width: 767px) {
+    .mt-topbar__inner {
+        height: 80px;
+        padding: 0 20px;
+    }
+
+    .mt-topbar__link {
+        display: none;
+    }
+
+    .mt-headline {
+        font-size: 50px;
+        line-height: 60px;
+    }
+
+    .mt-hero {
+        align-items: flex-start;
+        min-height: 602px;
+        padding: 80px 20px 141px;
+    }
+
+    .mt-hero__inner {
+        gap: 30px;
+        width: 100%;
+    }
+
+    .mt-hero__inner .mt-lead {
+        max-width: 320px;
+    }
+
+    .mt-hero__inner .mt-button {
+        margin-top: 11px;
+    }
+
+    .mt-video {
+        min-height: 0;
+        padding: 40px 20px;
+    }
+
+    .mt-video__frame {
+        height: 220px;
+    }
+
+    /* Logos 2 - 360px: ряди 4 + 3 + 3 */
+    .mt-partners {
+        min-height: 215px;
+        padding: 42px 0 43px;
+    }
+
+    .mt-partners__list {
+        width: 335px;
+        gap: 30px 25px;
+    }
+
+    .mt-partner img {
+        width: var(--mw);
+        height: var(--mh);
+    }
+
+    /* Features 2 - 360px: одна колонка */
+    .mt-features {
+        padding: 80px 20px;
+    }
+
+    .mt-features__grid {
+        flex-direction: column;
+        width: 320px;
+    }
+
+    .mt-feedback {
+        min-height: 554px;
+        padding: 80px 40px;
+    }
+
+    .mt-cta {
+        min-height: 511px;
+        padding: 80px 20px;
+    }
+
+    .mt-cta__text {
+        width: 320px;
+    }
+
+    .mt-footer {
+        padding: 40px;
+    }
+
+    .mt-footer__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+        width: 180px;
+    }
+
+    .mt-footer__legal {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
